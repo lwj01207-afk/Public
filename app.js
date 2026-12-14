@@ -16,8 +16,8 @@
 
   const SPEAKERS = {
     me: { avatar: '나', name: '나' },
-    pickle: { avatar: 'P', name: '피클' },
-    muse: { avatar: 'M', name: '메타 뮤즈' },
+    pickle: { avatar: '뚜', name: '뚜비' },
+    muse: { avatar: '박', name: '박쪼이' },
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -455,7 +455,7 @@
         method: 'POST',
         body: { message: text, source: target === 'pickle' ? 'pickle' : 'web', meeting_turns: 1 },
       });
-      appendDeskQuestion(text, target === 'pickle' ? '🥒 피클' : '🎩 메타 뮤즈');
+      appendDeskQuestion(text, target === 'pickle' ? '🥒 뚜비' : '🎩 박쪼이');
       els.deskInput.value = '';
       setDeskStatus('보냈어요. 답변이 오면 25초 안에 보여 드립니다.');
       setTimeout(() => pollDesk({ silent: true }), 1500);
@@ -612,7 +612,7 @@
     const turn = Number(item.turn_index || 0);
     const max = Number(item.max_turns || 0);
     const nextSource = item.source === 'pickle' ? 'agent-room' : 'pickle';
-    const nextLabel = nextSource === 'pickle' ? '피클AI' : '메타 뮤즈';
+    const nextLabel = nextSource === 'pickle' ? '뚜비' : '박쪼이';
     const finished = Number(item.turns_left || 0) <= 0;
 
     const badge = document.createElement('div');
@@ -640,7 +640,7 @@
       els.chatEmpty.classList.remove('hidden');
       els.chatEmpty.textContent = state.feed.length
         ? '정리해서 가린 메시지가 있어요. ↩️ 되돌리기로 다시 볼 수 있습니다.'
-        : '아직 대화가 없어요. 아래에서 🤝 자동 회의를 켜고 주제를 적으면 뮤즈와 피클이 번갈아 답합니다.';
+        : '아직 대화가 없어요. 아래에서 🤝 자동 회의를 켜고 주제를 적으면 박쪼이와 뚜비가 번갈아 답합니다.';
       updateRoomTools();
       return;
     }
@@ -719,10 +719,10 @@
     els.roomSend.textContent = meeting ? '회의 시작' : '보내기';
     els.roomInput.placeholder = meeting
       ? `주제를 한 줄로 적어 주세요 — 자동 회의 ${state.turns}턴이 시작됩니다`
-      : '뮤즈에게 1회 질문을 보냅니다. 예) 다음 주 부산 강의 준비물 정리해 줘';
+      : '박쪼이에게 1회 질문을 보냅니다. 예) 다음 주 부산 강의 준비물 정리해 줘';
     els.roomHint.textContent = meeting
-      ? `🤝 자동 회의 ${state.turns}턴 — 메타 뮤즈(기획·아이디어)와 피클(실행 검토)이 번갈아 답합니다.`
-      : '💬 1회 질문 — 메타 뮤즈가 한 번 답하고 끝납니다.';
+      ? `🤝 자동 회의 ${state.turns}턴 — 박쪼이(기획·아이디어)와 뚜비(실행 검토)가 번갈아 답합니다.`
+      : '💬 1회 질문 — 박쪼이가 한 번 답하고 끝납니다.';
     $$('.mode', els.modeToggle).forEach((button) => {
       const isActive = button.dataset.mode === state.mode;
       button.classList.toggle('is-active', isActive);
@@ -762,8 +762,8 @@
     });
     els.deskInput.placeholder =
       state.target === 'pickle'
-        ? '피클에게 1회 지시를 보냅니다. 예) 다음 주 화요일 강의 준비물 챙겨 줘'
-        : '뮤즈에게 1회 질문을 보냅니다. 예) 이번 주 강의 준비 체크리스트 정리해 줘';
+        ? '뚜비에게 1회 지시를 보냅니다. 예) 다음 주 화요일 강의 준비물 챙겨 줘'
+        : '박쪼이에게 1회 질문을 보냅니다. 예) 이번 주 강의 준비 체크리스트 정리해 줘';
     els.deskInput.focus({ preventScroll: true });
   });
 
