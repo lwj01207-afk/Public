@@ -8,6 +8,6 @@
  * GitHub Pages 주소(예: https://아이디.github.io)를 추가해야 로그인이 됩니다.
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+  GOOGLE_CLIENT_ID: '833495872722-49i7n457eppo2uelc391ppsbc1a1lsav.apps.googleusercontent.com',
   RELAY_URL: 'https://YOUR-RELAY-SERVICE.onrender.com',
 };
